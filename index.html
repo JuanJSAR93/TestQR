@@ -1,100 +1,46 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <title>Wi‑Fi Portal</title>
-  <link rel="stylesheet" href="styles.css">
+    <title>Conexión Wi-Fi</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        #connect-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <h1>Conexión Wi‑Fi</h1>
-      <p class="subtitle">Esta página siempre muestra la <strong>clave vigente</strong>. Guarda o comparte este enlace o su código QR estático.</p>
-    </header>
 
-    <section id="wifi-card" class="card hidden">
-      <div class="row">
-        <div class="col">
-          <div class="label">Nombre de la red (SSID)</div>
-          <div id="ssid" class="value mono"></div>
-        </div>
-        <div class="col">
-          <div class="label">Seguridad</div>
-          <div id="security" class="value"></div>
-        </div>
-      </div>
+    <h1>¡Ya casi estás conectado!</h1>
+    <p>Haz clic en el botón de abajo para conectarte a la red **MiRed**. </p>
 
-      <div class="row">
-        <div class="col col-grow">
-          <div class="label">Contraseña</div>
-          <div class="password-row">
-            <input id="password" class="password mono" type="password" readonly>
-            <button id="togglePass" class="btn btn-secondary" aria-label="Mostrar/Ocultar contraseña">👁</button>
-            <button id="copyPass" class="btn">Copiar</button>
-          </div>
-        </div>
-      </div>
+    <a id="connect-btn" href="#">Conectar al Wi-Fi</a>
 
-      <div class="actions">
-        <h2>Conectar según tu dispositivo</h2>
-        <div class="grid">
-          <div class="platform">
-            <h3>iOS / iPadOS / macOS</h3>
-            <p>Descarga e instala un perfil de configuración. Acepta los avisos del sistema.</p>
-            <button id="btnMobileconfig" class="btn btn-primary">Descargar perfil (.mobileconfig)</button>
-          </div>
+    <script>
+        // En una aplicación real, esta parte leería de una API o un archivo externo
+        // Para este ejemplo, actualiza esta variable manualmente
+        const wifiPassword = "NuevaContraseña123";
+        const wifiSSID = "MiRed"; // Nombre de tu red Wi-Fi
+        const encryptionType = "WPA"; // o WEP, etc.
 
-          <div class="platform">
-            <h3>Windows 10/11</h3>
-            <p>Descarga el perfil y el instalador. Ejecuta el <span class="mono">.bat</span> como Administrador.</p>
-            <div class="stack">
-              <button id="btnWinXml" class="btn btn-primary">Descargar perfil (wifi.xml)</button>
-              <button id="btnWinBat" class="btn btn-primary">Descargar instalador (add-wifi.bat)</button>
-            </div>
-          </div>
+        // Construye el URI de conexión
+        const wifiURI = `WIFI:S:${wifiSSID};T:${encryptionType};P:${wifiPassword};;`;
 
-          <div class="platform">
-            <h3>Android</h3>
-            <p>Por seguridad del sistema, no se puede autoconectar desde web. Copia la clave y conéctate desde Ajustes Wi‑Fi.</p>
-            <button id="btnAndroidHelp" class="btn btn-secondary">Guía rápida</button>
-          </div>
-        </div>
-      </div>
+        // Asigna el URI al atributo href del enlace
+        document.getElementById('connect-btn').href = wifiURI;
 
-      <footer class="foot">
-        <small>
-          Última actualización de la página: <span id="buildTime"></span> —
-          Esta página evita el caché y se refresca automáticamente.
-        </small>
-      </footer>
-    </section>
+    </script>
 
-    <section id="loading" class="loading">
-      <div class="spinner" aria-hidden="true"></div>
-      <p>Cargando configuración…</p>
-    </section>
-
-    <section id="error" class="error hidden" role="alert">
-      <p>No se pudo cargar <span class="mono">config.json</span>. Verifica el archivo o recarga la página.</p>
-    </section>
-  </main>
-
-  <dialog id="androidDialog">
-    <h3>Android — Guía rápida</h3>
-    <ol>
-      <li>Ve a <strong>Ajustes</strong> &rarr; <strong>Internet</strong> o <strong>Wi‑Fi</strong>.</li>
-      <li>Busca la red <span class="mono" id="dlgSsid"></span> y toca <strong>Conectar</strong>.</li>
-      <li>Pega la contraseña (ya está copiada si presionaste “Copiar”).</li>
-    </ol>
-    <div class="dialog-actions">
-      <button id="closeDialog" class="btn">Cerrar</button>
-    </div>
-  </dialog>
-
-  <script src="script.js"></script>
 </body>
 </html>
