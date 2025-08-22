@@ -1,0 +1,7 @@
+{
+  "ssid": "MiRedWiFi",
+  "password": "cambia-esta-clave",
+  "security": "WPA2",
+  "hidden": false,
+  "org": "Mi Empresa / Hogar"
+}

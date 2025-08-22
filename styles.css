@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif;
+  background: #0b1020; color: #f1f5f9;
+}
+.container { max-width: 960px; margin: 0 auto; padding: 24px; }
+.header { margin-bottom: 20px; }
+h1 { margin: 0 0 8px; font-size: 1.8rem; }
+.subtitle { margin: 0; color: #cbd5e1; }
+.card {
+  background: #121a35; border: 1px solid #273152; border-radius: 16px;
+  padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+.hidden { display: none; }
+.row { display: flex; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+.col { flex: 1 1 220px; }
+.col-grow { flex: 2 1 300px; }
+.label { font-size: .85rem; color: #93a3c6; margin-bottom: 6px; }
+.value { font-size: 1.1rem; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.password-row { display: flex; gap: 8px; }
+.password { flex: 1; background: #0f1630; border: 1px solid #2b3861; color: #e2e8f0; border-radius: 10px; padding: 10px; }
+.btn {
+  border: 1px solid #2b3861; background: #1a2447; color: #e2e8f0;
+  border-radius: 10px; padding: 10px 14px; cursor: pointer; font-weight: 600;
+}
+.btn:hover { background: #233160; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: #2942a8; border-color: #3f5bd4; }
+.btn-primary:hover { background: #3655d6; }
+.btn-secondary { background: #0f1a3a; }
+.actions { margin-top: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.platform { background: #0f1630; border: 1px solid #273152; border-radius: 14px; padding: 14px; }
+.stack { display: flex; gap: 8px; flex-wrap: wrap; }
+.foot { margin-top: 14px; color: #93a3c6; }
+.loading, .error { text-align: center; padding: 40px 0; }
+.spinner {
+  width: 36px; height: 36px; border: 3px solid #3b4a76; border-top-color: #7aa2ff;
+  border-radius: 50%; margin: 0 auto 10px; animation: spin 1s linear infinite;
+}
+dialog {
+  border: 1px solid #273152; background: #0f1630; color: #e2e8f0;
+  border-radius: 12px; padding: 16px; max-width: 520px; width: 90%;
+}
+.dialog-actions { text-align: right; margin-top: 10px; }
+@keyframes spin { to { transform: rotate(360deg); } }
